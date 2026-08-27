@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Việt Nam - Vẻ đẹp bất tận</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fffaf3;
+            color: #333;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 18px 7%;
+            background: rgba(128, 0, 0, 0.95);
+            box-shadow: 0 3px 15px rgba(0,0,0,0.2);
+        }
+
+        .logo {
+            color: #ffd700;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffd700;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    rgba(100,0,0,0.45),
+                    rgba(40,0,0,0.7)
+                ),
+                url("https://images.unsplash.com/photo-1528127269322-539801943592")
+                center/cover;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            padding: 20px;
+        }
+
+        .star {
+            font-size: 70px;
+            color: #ffd700;
+        }
+
+        .hero h1 {
+            font-size: 90px;
+            margin: 15px 0;
+        }
+
+        .hero p {
+            font-size: 22px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #ffd700;
+            color: #800000;
+            padding: 14px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        /* ===== SECTION ===== */
+        section {
+            padding: 90px 7%;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #8b0000;
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 45px;
+        }
+
+        /* ===== INTRO ===== */
+        .intro {
+            max-width: 900px;
+            margin: auto;
+            text-align: center;
+            font-size: 19px;
+            line-height: 1.8;
+        }
+
+        /* ===== CARDS ===== */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card h3 {
+            color: #8b0000;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            line-height: 1.6;
+        }
+
+        /* ===== CULTURE ===== */
+        .culture {
+            background: linear-gradient(
+                135deg,
+                #8b0000,
+                #c40000
+            );
+
+            color: white;
+        }
+
+        .culture .section-title {
+            color: #ffd700;
+        }
+
+        .culture .section-subtitle {
+            color: white;
+        }
+
+        .facts {
+            max-width: 1100px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .fact {
+            text-align: center;
+            padding: 30px 15px;
+
+            border: 1px solid rgba(255,255,255,0.4);
+            border-radius: 15px;
+
+            background: rgba(255,255,255,0.1);
+        }
+
+        .fact strong {
+            display: block;
+            font-size: 40px;
+            color: #ffd700;
+            margin-bottom: 5px;
+        }
+
+        /* ===== GALLERY ===== */
+        .gallery {
+            max-width: 1200px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            grid-auto-rows: 230px;
+            gap: 12px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+
+            transition: 0.3s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.03);
+        }
+
+        .gallery img:first-child {
+            grid-row: span 2;
+        }
+
+        /* ===== QUOTE ===== */
+        .quote {
+            background: #fff0b3;
+            text-align: center;
+
+            color: #800000;
+
+            font-size: 25px;
+            font-weight: bold;
+            font-style: italic;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #4d0000;
+            color: white;
+            text-align: center;
+            padding: 35px;
+        }
+
+        footer span {
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 800px) {
+
+            nav {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 55px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .facts {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .gallery img:first-child {
+                grid-row: span 1;
+            }
+        }
+
+        @media (max-width: 550px) {
+
+            .cards,
+            .facts,
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 45px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <!-- ===== HEADER ===== -->
+
+    <header>
+
+        <div class="logo">
+            🇻🇳 VIỆT NAM
+        </div>
+
+        <nav>
+            <a href="#gioi-thieu">Giới thiệu</a>
+            <a href="#diem-den">Điểm đến</a>
+            <a href="#van-hoa">Văn hóa</a>
+            <a href="#hinh-anh">Hình ảnh</a>
+        </nav>
+
+    </header>
+
+
+    <!-- ===== HERO ===== -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="star">
+                ★
+            </div>
+
+            <h1>VIỆT NAM</h1>
+
+            <p>
+                Vẻ đẹp bất tận từ thiên nhiên hùng vĩ,
+                văn hóa đặc sắc và con người thân thiện.
+            </p>
+
+            <a href="#gioi-thieu" class="btn">
+                KHÁM PHÁ NGAY ↓
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ===== GIỚI THIỆU ===== -->
+
+    <section id="gioi-thieu">
+
+        <h2 class="section-title">
+            Xin chào Việt Nam
+        </h2>
+
+        <p class="section-subtitle">
+            Một đất nước nhỏ bé nhưng sở hữu vẻ đẹp vô cùng đa dạng.
+        </p>
+
+        <p class="intro">
+
+            Việt Nam là một quốc gia nằm ở phía Đông bán đảo Đông Dương,
+            nổi tiếng với cảnh quan thiên nhiên phong phú, nền văn hóa
+            lâu đời và con người thân thiện.
+
+            Từ những dãy núi hùng vĩ ở miền Bắc,
+            những thành phố biển xinh đẹp ở miền Trung
+            đến miền Tây sông nước, mỗi vùng đất đều mang
+            một vẻ đẹp và câu chuyện riêng.
+
+        </p>
+
+    </section>
+
+
+    <!-- ===== ĐIỂM ĐẾN ===== -->
+
+    <section id="diem-den">
+
+        <h2 class="section-title">
+            Nơi con người Việt Nam sinh ra.
+        </h2>
+
+        <p class="section-subtitle">
+            Cùng khám phá những địa danh tuyệt đẹp của Việt Nam.
+        </p>
+
+
+        <div class="cards">
+
+
+            <!-- CARD 1 -->
+
+            <div class="card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1528127269322-539801943592"
+                    alt="Vịnh Hạ Long"
+                >
+
+                <div class="card-content">
+
+                    <h3>
+                        Vịnh Hạ Long
+                    </h3>
+
+                    <p>
+                        Những đảo đá vôi kỳ vĩ giữa làn nước xanh
+                        tạo nên một trong những cảnh quan nổi tiếng
+                        nhất của Việt Nam.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- CARD 2 -->
+
+            <div class="card">
+
+                <img
+                    src="https://images2.thanhnien.vn/528068263637045248/2023/4/4/hoi-an-1680591517857660432696.jpg"
+                    alt="Hội An"
+                >
+
+                <div class="card-content">
+
+                    <h3>
+                        Hội An
+                    </h3>
+
+                    <p>
+                        Phố cổ với những ngôi nhà màu vàng,
+                        đèn lồng rực rỡ và nền văn hóa
+                        đặc sắc.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- CARD 3 -->
+
+            <div class="card">
+
+                <img
+                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSojPAQZF1bi1frLbrlOyFILBRIuwAPFcYeT9bS-r_0w&s=10"
+                    alt="Miền núi Việt Nam"
+                >
+
+                <div class="card-content">
+
+                    <h3>
+                        Miền núi phía Bắc
+                    </h3>
+
+                    <p>
+                        Những ruộng bậc thang và dãy núi
+                        hùng vĩ tạo nên vẻ đẹp ấn tượng
+                        của vùng cao Việt Nam.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ===== VĂN HÓA ===== -->
+
+    <section class="culture" id="van-hoa">
+
+        <h2 class="section-title">
+            Việt Nam qua những con số
+        </h2>
+
+        <p class="section-subtitle">
+            Một vài nét đặc trưng về đất nước hình chữ S.
+        </p>
+
+
+        <div class="facts">
+
+
+            <div class="fact">
+
+                <strong>63</strong>
+
+                Tỉnh, thành phố
+
+            </div>
+
+
+            <div class="fact">
+
+                <strong>54</strong>
+
+                Dân tộc
+
+            </div>
+
+
+            <div class="fact">
+
+                <strong>3.260+</strong>
+
+                Km bờ biển
+
+            </div>
+
+
+            <div class="fact">
+
+                <strong>4.000+</strong>
+
+                Năm lịch sử
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- ===== HÌNH ẢNH ===== -->
+
+    <section id="hinh-anh">
+
+        <h2 class="section-title">
+            Sắc màu Việt Nam
+        </h2>
+
+        <p class="section-subtitle">
+            Thiên nhiên, con người và những khoảnh khắc đáng nhớ.
+        </p>
+
+
+        <div class="gallery">
+
+            <img
+                src="https://images.unsplash.com/photo-1528127269322-539801943592"
+                alt="Phong cảnh Việt Nam"
+            >
+
+            <img
+                src="https://images.unsplash.com/photo-1559592413-7cec4d0cae2b"
+                alt="Hội An"
+            >
+
+            <img
+                src="https://images.unsplash.com/photo-1509030450996-dd1a26dda07a"
+                alt="Đường phố Việt Nam"
+            >
+
+            <img
+                src="https://images.unsplash.com/photo-1573270689103-d7a4e42b609a"
+                alt="Đà Nẵng"
+            >
+
+            <img
+                src="https://images.unsplash.com/photo-1557750255-c76072a7aad1"
+                alt="Ẩm thực Việt Nam"
+            >
+
+        </div>
+
+    </section>
+
+
+    <!-- ===== QUOTE ===== -->
+
+    <section class="quote">
+
+        “Việt Nam – nơi mỗi hành trình
+        đều trở thành một câu chuyện đáng nhớ.”
+
+    </section>
+
+
+    <!-- ===== FOOTER ===== -->
+
+    <footer>
+
+        <p>
+            🇻🇳 <span>VIỆT NAM</span>
+            — Vẻ đẹp bất tận
+        </p>
+
+        <p>
+            Website giới thiệu Việt Nam
+        </p>
+
+    </footer>
+
+
+</body>
+</html>
